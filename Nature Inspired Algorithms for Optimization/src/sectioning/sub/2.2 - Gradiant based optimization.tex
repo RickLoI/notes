@@ -1,0 +1,23 @@
+\documentclass{subfiles}
+\begin{document}
+    Gradiant based optimization groups two kinds of algorithms:
+        the gradiant ascent based ones, and the gradiant descent based ones;
+        the former used for maximization, while the latter for minimization.
+
+    For simplicity, let us first consider the case in which $f$ is simply a continous and 
+        derivable function. By some simple calculus, 
+        if we keep moving toward the direction in which the the derivative is positive,
+        we will reach a maximum. That is, assuming $x$ is a solution,
+        we can reach a better solution by updating it as $x = x + \alpha f'$,
+        for some $0 < \alpha \le 1$. 
+
+    Now, assume $f$ is a continous and differentiable funtion.
+        Once again, form calculus we know $\nabla \! f$ represents the direction in which
+        the function reaches a maximum. Hence, by the same reasoning as the reasoning as before,
+        we can update a solution by $x = x + \alpha\nabla \! f$.
+        Here $\alpha$ measures how fast we move in that direction.
+        Low values of $\alpha$ may slow down the algorithm too much, and never reach an optimum;
+        viceversa, high values of $\alpha$ may cause to ``jump'' over the solution.
+
+    By a similar reasoning, we can reach a minimum by moving in the direction opposite to the gradiant.
+\end{document}

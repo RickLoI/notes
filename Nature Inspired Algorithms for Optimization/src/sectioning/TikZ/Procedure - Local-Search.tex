@@ -1,0 +1,14 @@
+\documentclass{subfiles}
+\begin{document}
+    \begin{procedure}
+        \caption{Local-Search()}\label{Proc:Local-Search}
+        \tcc{Let $x$ be the initial solution}
+        \nl Compute $N(x)$ \DontPrintSemicolon\;
+        \nl Let $x'$ be the best solution in $N(x)$ \DontPrintSemicolon\;
+        \nl \uIf{$x'$ is a better solution than $x$}{
+            $x \leftarrow x'$ \DontPrintSemicolon\;
+            Go to 1.
+        }
+        \Return $x$
+    \end{procedure}
+\end{document}

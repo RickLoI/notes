@@ -1,0 +1,20 @@
+\documentclass{subfiles}
+\begin{document}
+    Assume we have found a solution $x$ to our problem,
+        but we want to check if it is possible to improve it.
+        The simplest approach would be one in which we look in the surrounding of $x$,
+        call this set $N(x)$, and check if any of the points in $N(x)$ gives a better solution.
+        Algorithmically, this is \autoref{Proc:Local-Search}.
+        \subfile{../TikZ/Procedure - Local-Search}
+
+    \autoref{Proc:Local-Search} has a couple of issues.
+        For instance, how do we compute $N(x)$, 
+        or how do we determine (efficiently) the best solution in it?
+        For these reasons, denoting $x'$ the solution belonging to $N(x)$,
+        we ask that $x'$ is simply not worse than $x$,
+        and relax the condition of ``best solution in $N(x)$'' to ``a solution in $N(x)$''.
+        With these changes, \autoref{Proc:Local-Search} becomes \autoref{Proc:Local-Search2}.
+        \subfile{../TikZ/Procedure - Local-Search v2.tex}
+
+        %TODO: All other variants
+\end{document}
