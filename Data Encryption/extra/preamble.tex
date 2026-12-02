@@ -3,20 +3,25 @@
 \institute{}
 
 \usepackage{etextools}
+\usepackage[acronym]{glossaries}
 \usepackage{mathtools,amsfonts,amssymb}
 \usepackage{cleveref}
 \usepackage{subfiles}
 \usepackage{xfrac}
 \sloppy
 
+% Package options 
+\newacronym{ec}{EC}{Elliptic Curve}
+
 % Commands
 \newcommand\nset{\mathbb{N}}
 \newcommand\zset{\mathbb{Z}}
 \newcommand\K{\mathcal{K}}
+\newcommand\C{\mathcal{C}}
 
 
 \DeclareMathOperator\gf{GF}
 \DeclareMathOperator\ps{\mathbb{P}}
 
 \newcommand\gen[1]{\langle #1 \rangle}
-\newcommand\set[2][]{\lbrace #2 \ifnotempty{#1}{\: | \: #1}{} \rbrace}
+\newcommand\set[2][]{\left\lbrace #2 \ifnotempty{#1}{\: | \: #1}{} \right\rbrace}

@@ -1,0 +1,70 @@
+\documentclass{subfiles}
+\begin{document}
+    Let $p$ be a prime, and let $\K$ be a field with $p^{n}$ elements,
+        for some natural number $n$.
+        Consider the Weierstass equation
+        $$
+            W \coloneq x_{2}^{2}x_{0} = x_{1}^{3} + a x_{1}x_{0}^{2} + b x_{0}^{3}
+        $$
+        where $a$ and $b$ are choose in such a way that $4a^{3} + 27 b^{2} \ne 0$\footnotemark.
+        We call \gls{ec} $\C$, the set of point in $\K$ satisfing $W$.
+        In other words, putting $x_{0} = 1$, we have that 
+        $$
+            \C = \set[y^{2} = x^{3} + ax + b]{(x, y) \in \K^{2}} \cup \Omega
+        $$
+        where $\Omega$ is the set of all point at infinity.
+    
+    \footnotetext{
+        We impose $4a^{3} + 27b^{2} \ne 0$ to avoid that a point has multiple roots.
+    }
+
+    Most of the algorithms we will see require us to add point over an elliptic curve.
+        The issue is that this kind of operation is non-trivial,
+        and it is for this reason that we provide the reader with two techniques that helps with this task.
+
+
+    We distinguish two cases, namely, the two points are distinct or the points are the same one.
+    In the first case, we proceed geometrically. 
+    Suppose $P(x_{P}, y_{P}) \text{ and } Q(x_{Q}, y_{Q})$ are the two point to add:
+    first, compute the equation of the line that pass through both $P$ and $Q$,
+    which we recall is given by 
+    $$
+        f \coloneq \frac{y - y_{P}}{y_{Q} - y_{P}} = \frac{x - x_{P}}{x_{Q} - x_{P}};
+    $$
+    then, after finding the common solution to both $f$ and $\C$,
+    which are essentially the point $P, Q$ already known, and another point $R$,
+    we compute $P + Q = -R + 3 \Omega$\footnotemark.
+    Finally, we solve the system of equations
+    $$
+        \begin{cases}
+            W \\
+            x = x_{R}
+        \end{cases}
+    $$
+    and find the point $S = R - 2 \Omega$, that is $P + Q = S + \Omega$.
+    Let us obser though that this last step is useless, since the curve is symmetric.
+    Hence it suffice to compute $R$ and change its $y$ coordinate.
+    The following are the eeuations to compute $x_{P + Q}$ and $y_{P + Q}$.
+    \begin{align*}
+        x_{P + Q} & = \left\lparen% 
+            \frac{y_{P} - y_{Q}}{x_{P} - x_{Q}}
+        \right\rparen^{2} - x_{P} - x_{Q} \\ 
+        y_{P + Q} & = \frac{y_{P} - y_{Q}}{x_{P} - x_{Q}} (x_{P} - x_{P + Q}) - y_{P}
+    \end{align*}
+
+    If otherwise we need to add a point to itself,
+        we use the following relations.
+        \begin{align*}
+            x_{2P} & = \left\lparen %
+                \frac{3 x_{P}^{2} + a}{2 y_{P}}
+                \right\rparen^{2} - 2 x_{P} \\
+            y_{2P} & = -y_{P} + \frac{3 x_{P}^{2} + a}{2 y_{P}}(x_{P} - x_{2P})
+        \end{align*}.
+
+    \footnotetext{
+        The reason why we consider the oppisite of $R$ has to do with the algebraic interpretation of 
+        elliptic curves; a topic that is far from our intersts.
+    }
+
+
+\end{document}
