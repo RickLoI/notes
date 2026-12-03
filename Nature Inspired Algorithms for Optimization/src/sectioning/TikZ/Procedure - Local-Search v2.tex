@@ -1,11 +1,13 @@
 \documentclass{subfiles}
 \begin{document}
+\SetKw{KwOr}{or}
     \begin{procedure}
         \caption{Modified-Local-Search()}\label{Proc:Local-Search2}
         \tcc{Let $x$ be the initial solution}
+        \nl trials $\leftarrow 0$ \DontPrintSemicolon\;
         \nl Compute $N(x)$ \DontPrintSemicolon\;
         \nl Let $x'$ be a solution in $N(x)$ \DontPrintSemicolon\;
-        \nl \uIf{$x'$ is not worse than $x$}{
+        \nl \uIf{$x'$ is not worse than $x$ \KwOr trials $\le$ LIMIT}{
             $x \leftarrow x'$ \DontPrintSemicolon\;
             Go to 1.
         }

@@ -1,0 +1,22 @@
+\documentclass{subfiles}
+\begin{document}
+    \begin{procedure}
+        \caption{Hill-Climbing2()}\label{Proc:Hill-Climbing2}
+        \tcc{Let $x$ be an initial solution}
+        \nl \Repeat{$x$ is an ideal solution or max iteration}{
+            $x' \leftarrow$ Modify(Copy($x$)) \DontPrintSemicolon\;
+
+            \For{i $\leftarrow 0$ \KwTo $n - 1$}{
+                $x'' \leftarrow$ Modify(Copy($x$)) \DontPrintSemicolon\;
+                \uIf{Quality($x''$) $>$ Quality($x'$)}{
+                    $x' \leftarrow x''$
+                }
+            }
+
+            \uIf{Quality($x'$) $>$ Quality($x$)}{
+                $x \leftarrow x'$
+            }
+        }
+        \Return{$x$}
+    \end{procedure}
+\end{document}

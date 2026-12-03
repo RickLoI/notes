@@ -1,0 +1,17 @@
+\documentclass{subfiles}
+\begin{document}
+    The Hill-Climbing algorithms, belong to the Local-Search family,
+        thus, are are easy to implement.
+        The idea is the following: from an initial solution $x$,
+        we obtain a new solution $x'$ by modifing $x$ in some way (we will discuss how later);
+        if the quality of the new solution is better than that of $x$,
+        replace $x$ with $x'$, if not try again. 
+        In \autoref{Proc:Hill-Climbing} we present the pseudo-code.
+        \subfile{../TikZ/Procedure - Hill-Climbing}
+
+    As for Local-Search, Hill-Climbing can be implemented in several different ways.
+        For instance, we can add a layer in which we try to find a better solution to $x'$,
+        before eventually checking it agaist $x$. That is what \autoref{Proc:Hill-Climbing2}
+        tries to picture.
+        \subfile{../TikZ/Procedure - Hill-Climbing2}
+\end{document}

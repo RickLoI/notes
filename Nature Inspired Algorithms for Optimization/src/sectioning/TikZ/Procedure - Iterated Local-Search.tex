@@ -1,0 +1,16 @@
+\documentclass{subfiles}
+\begin{document}
+    \SetKw{KwOr}{or}
+    \begin{procedure}
+        \caption{Iterated-Local-Search()}
+        \tcc{Let $x$ be some initial solution}
+        \nl trials $\leftarrow 0$ \DontPrintSemicolon\;
+        \nl Obatin $x'$ by modifing $x$ \DontPrintSemicolon\;
+        \nl $y \leftarrow$ Local-Search2($x'$) \DontPrintSemicolon\;
+        \nl \uIf{Acceptance condition is met \KwOr trials $\le$ LIMIT}{
+            $x \leftarrow y$ \DontPrintSemicolon\;
+            Go to 1
+        }
+        \Return{$x$}
+    \end{procedure}
+\end{document}

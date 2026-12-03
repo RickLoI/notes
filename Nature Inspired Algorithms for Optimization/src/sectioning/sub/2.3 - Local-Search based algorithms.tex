@@ -1,20 +1,29 @@
 \documentclass{subfiles}
 \begin{document}
-    Assume we have found a solution $x$ to our problem,
+    Suppose we have found a solution $x$ to our problem,
         but we want to check if it is possible to improve it.
-        The simplest approach would be one in which we look in the surrounding of $x$,
-        call this set $N(x)$, and check if any of the points in $N(x)$ gives a better solution.
+        The simplest approach would be to look in the surrounding of $x$,
+        call this set of points $N(x)$, and check if any of the points in $N(x)$ gives a better solution.
         Algorithmically, this is \autoref{Proc:Local-Search}.
         \subfile{../TikZ/Procedure - Local-Search}
 
-    \autoref{Proc:Local-Search} has a couple of issues.
-        For instance, how do we compute $N(x)$, 
-        or how do we determine (efficiently) the best solution in it?
-        For these reasons, denoting $x'$ the solution belonging to $N(x)$,
-        we ask that $x'$ is simply not worse than $x$,
-        and relax the condition of ``best solution in $N(x)$'' to ``a solution in $N(x)$''.
-        With these changes, \autoref{Proc:Local-Search} becomes \autoref{Proc:Local-Search2}.
+    The reader might have noticed a couple of problems with \autoref{Proc:Local-Search};
+        in fact, we gave no explaination on how to compute $N(x)$,
+        nor how to find the best solution in it.
+        The reason is simple: there's not a unique answer.
+        As it turns out, we can compute $N(x)$ in several different ways,
+        and each depends on the specific problem.
+        Moreover, looking for a best solution in $N(x)$ may take a lot of time,
+        and it is sometimes worthless. Thus, instead of finding the best solution in $N(x)$,
+        we can simply look for a solution and check whether this improves the current one.
+        With this in mind, \autoref{Proc:Local-Search} becomes \autoref{Proc:Local-Search2}.
         \subfile{../TikZ/Procedure - Local-Search v2.tex}
 
-        %TODO: All other variants
+    A slightly variant of Local-Search is the so called Iterated Local-Search,
+        which can be summarized as follows: given an initial solution $x$,
+        modify $x$ in some way, and apply \autoref{Proc:Local-Search2} to it;
+        if the soultion $y$ found satisfies some acceptance criteria, 
+        replace $x$ with $y$, and repeat. After a certain amount of attempt return the solution.
+        Below a sketch of the the code.
+        \subfile{../TikZ/Procedure - Iterated Local-Search}
 \end{document}

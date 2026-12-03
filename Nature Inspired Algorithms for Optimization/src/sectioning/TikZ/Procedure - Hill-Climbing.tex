@@ -1,0 +1,14 @@
+\documentclass{subfiles}
+\begin{document}
+    \begin{procedure}
+        \caption{Hill-Climbing()}\label{Proc:Hill-Climbing}
+        \tcc{Let $x$ be an initial solution}
+        \nl \Repeat{$x$ is an ideal solution or max iteration}{
+            $x' \leftarrow$ Modify(Copy($x$)) \DontPrintSemicolon\;
+            \uIf{Quality($x'$) $>$ Quality($x$)}{
+                $x \leftarrow x'$
+            }
+        }
+        \Return{$x$}
+    \end{procedure}
+\end{document}
