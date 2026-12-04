@@ -1,0 +1,46 @@
+\documentclass{subfiles}
+\begin{document}
+    To conclude this section, 
+        we provide the reader with two algorithms that will be used throught these note,
+        namely, the extended Eucleadian algorithm and the square-and-multly algorithm.
+
+    We assume the reader is familiar with the classic Eucleadian algorithm,
+        which we recall allows to compute the \gls{gcd} between two numbers.
+        In it's extended form, the Eucleadian algorithms in addition to the GCD,
+        the algorithm allows to solve the B{\'e}zout identiy.
+
+    Given two integers $a$ and $b$, the algorithm proceeds by computing three sequence
+        $\set{r_{i}}_{i \in \nset}, \set{s_{i}}_{i \in \nset} \text{ and } \set{t_{i}}_{i \in \nset}$,
+        where 
+        \begin{align*}
+            r_{n} & = \begin{cases}    
+                a, & \text{if } n = 0 \\
+                b, & \text{if } n = 1 \\ 
+                -r_{n - 1} q_{n - 1} + r_{n - 2}, & \text{if } n \ge 2
+            \end{cases} \\ 
+            s_{n} & = \begin{cases}
+                1, & \text{if } n = 0 \\ 
+                0, & \text{if } n = 1 \\ 
+                -s_{n - 1} q_{n - 1} + s_{n - 2}, & \text{if } n \ge 2
+            \end{cases} \\ 
+            t_{n} & = \begin{cases}
+                0, & \text{if } n = 0 \\ 
+                1, & \text{if } n = 1 \\ 
+                -t_{n - 1} q_{n - 1} + t_{n - 2}, & \text{if } n \ge 2
+            \end{cases}
+        \end{align*}
+        and $q_{i} = \frac{r_{i - 1}}{r_{i}}$.
+        As for the classic Eucleadian algorithms,
+        the extended version stops when $r_{i} = 0$ for some $i$.
+
+    Now, suppose we have to compute $a^{k} (\mod p)$ for some arbitrary $a, k, p$.
+        It follows easily that complexity of computing such quantity depends on the values of $a, k$.
+        Luckly for us, if $p$ is a prime number, we can compute $a^{k}$ in a much simpler way.
+        The idea is the following, since $a^{k} = a^{k_{1}} a^{k_{2}} \cdots a^{k_{n}}$,
+        where $k_{i}$ is the $i$-th power of two in the binary expantion of $k$,
+        we can compute $a^{k}$ by computing the individual powes and then reducing their poduct modulo $p$.
+        That is, we reduce the computation to 
+        $$
+            (a^{k} \mod p) = (a^{k_{1}} \mod p) (a^{k_{2}} \mod p) \cdots (a^{k_{n}} \mod p).
+        $$
+\end{document}
