@@ -1,0 +1,23 @@
+\documentclass{subfiles}
+\begin{document}
+    \begin{procedure}
+        \caption{RSA()}\label{proc:RSA}
+        \tcc{Let us denote by $A$ the receiver, and by $B$ the sender.
+        Also, let us assume the message $m$ to send is encoded as some integer.}
+        \nl Fixed some $\K, A$ chooses $p, q$ such that $|p| \approx |q|$.
+            Then, computes $n = pq$ and $\lambda = \gcd(p - 1, q - 1)$.
+            Finally, $A$ chooses $e$ such that $ed + \lambda\mu = 1$ holds. 
+            \DontPrintSemicolon\;
+
+        \nl Using $A$'s public key $e, B$ encrypts its message $m$ as the quantity $c \equiv m^{e} \pmod{n}$,
+            and sends it back to $A$.
+            \DontPrintSemicolon\;
+
+        \nl Upon receive, $A$ decrypts $c$ by computing $m \equiv c^{d} \pmod{n}$.
+            \DontPrintSemicolon\;
+
+        \tcc{Let us assume $E$ is some malicious attacker}
+        \nl The only possibility for $E$ is to factor $n$, since it has no access to $d$.
+
+    \end{procedure}
+\end{document}

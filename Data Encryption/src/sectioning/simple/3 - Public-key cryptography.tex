@@ -1,0 +1,18 @@
+\documentclass{subfiles}
+\begin{document}
+    All the techniques seen so far required that the sender and the receiver share the same key.
+        It's the era of \emph{private cryptography}.
+        With this strategy, an attacker could simply try to get to the key,
+        instead of the individual message, making this kind of communication not secure.
+    
+    It's only in the early '70, thanks to the work of Diffie and Hellman,
+        that private cryptography becomes obsolete.
+        The core idea behind Diffie and Hellman's work can be summarized as follows:
+        if $A$ and $B$ are, respectively, sender and receiver,
+        each chooses a private key, and by some algebraic computation,
+        defines their public key, which is used in turns to crypt the message.
+        More details will be given later.
+
+    \subsection{RSA algorithm}
+    \subfile{../sub/3.1 - RSA}
+\end{document}

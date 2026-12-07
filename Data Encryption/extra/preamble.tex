@@ -2,9 +2,12 @@
 \author{Riccardo Lo Iacono}
 \institute{}
 
+\usepackage[light]{haligan}
 \usepackage{etextools}
 \usepackage[acronym]{glossaries}
 \usepackage{mathtools,amsfonts,amssymb}
+\usepackage[ruled]{algorithm2e}
+\usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 \usepackage{subfiles}
 \usepackage{xfrac}
@@ -19,6 +22,7 @@
 \newcommand\zset{\mathbb{Z}}
 \newcommand\K{\mathcal{K}}
 \newcommand\C{\mathcal{C}}
+\newcommand\OO{\mathcal{O}}
 
 
 \DeclareMathOperator\gf{GF}
@@ -26,3 +30,4 @@
 
 \newcommand\gen[1]{\langle #1 \rangle}
 \newcommand\set[2][]{\left\lbrace #2 \ifnotempty{#1}{\: | \: #1}{} \right\rbrace}
+\renewcommand\thefootnote{\textcolor{hColumbine}{\arabic{footnote}}}

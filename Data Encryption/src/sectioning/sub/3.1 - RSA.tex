@@ -1,0 +1,56 @@
+\documentclass{subfiles}
+\begin{document}
+    The RSA algorithm, from the names of its inventors (Rivest, Shamir and Adleman),
+        is one of the most used algorithm nowadays,
+        although it has more than 50 years on its back.
+    
+    Like most of the algorithms we will see,
+        which owe their securety to some mathematical problem,
+        RSA owes its securety to the integer factorization problem.
+        In fact, to this day no real algorithm can factorize an integer efficiently\footnotemark.
+
+    The algorithm works as follows (refer to \autoref{proc:RSA} for the pseudo-code):
+        the receiver, let this be $A$, chooses two prime numbers $p \text{ and } q$,
+        with $|p| \approx |q|$, and computes the product $n = pq$ and $\lambda = \gcd(p - 1, q - 1)$.
+        Finally, $A$ chooses and integer $e$ such that $\gcd(e, \lambda) = 1$.
+        The pair $(n, e)$ will be $A$'s public key, while the integer $d$,
+        such that $ed + \lambda\mu = 1$ holds, will be $A$'s private key.
+        The sender, here represented by $B$, encrypts the message $m$ as the quantity $c \equiv m^{e}
+        \pmod{n}$, and sends $c$ to $A$, which upon receiving, is able to decrypt as $m$
+         by computing $m \equiv c^{d} \pmod{n}$.
+
+    \subfile{../TikZ/Procedure - RSA.tex}
+        Since understanding why computing $c^{d} \pmod{n}$ gives back $m$ might not be immediate,
+            below we explain it step-by-step. 
+            First, let us recall an important theorem in group theory.
+            \begin{theorem}[Fermat's little theorem]\label{thm:FermatLittle}
+                For any prime number $p$, and $a \in G$, with $|G| = p$,
+                it holds that $a^{p - 1} \pmod{p} = 1 \pmod{p}$.
+            \end{theorem}
+        Now, for the B{\'e}zout identity, we have that 
+        $$
+            m^{ed} = m^{1 - \lambda\mu} = m * m^{\lambda^{-\mu}}.
+        $$
+        Recall that $\lambda = \gcd(p - 1, q - 1)$, thus, 
+            there exist $s, t$ such that $\lambda = (p - 1)s$ and $\lambda = (q - 1)t$.
+            Then, by \Cref{thm:FermatLittle}, $m^{(p - 1)s} \pmod{p} = 1^{s} \pmod{p}$
+            and $m^{(q - 1)t} \pmod{q} = 1^{t} \pmod{q}$.
+            It follow that $c^{d} - m$ is a multiple of both $p$ and $q$.
+            Hence, $n$ is the unique common divisor for both.
+            That is, 
+            $$
+                m \equiv c^{d} \pmod{n}.
+            $$
+        Computationally speaking, the algorithm takes $\OO(\ln^{3} n)$ for both encryption and decryption,
+             while for an attacker it takes $\OO(\sqrt{n} \ln^{2} n)$.
+
+
+    \footnotetext{
+        To be precise, there exists a quantum algorithm for integer factorization,
+            the so-called \emph{Shor algorithm}, 
+            which is said to factorize an integer in polynomial time.
+            Yet, no large scale implementations exists.
+    }
+
+
+\end{document}
