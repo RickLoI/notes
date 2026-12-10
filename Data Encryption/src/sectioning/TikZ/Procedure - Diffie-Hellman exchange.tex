@@ -1,0 +1,21 @@
+\documentclass{subfiles}
+\begin{document}
+    \begin{procedure}
+        \caption{Diffie-Hellman-KeyExchange()}\label{proc:Diffie-Hellman-KeyExchange}
+        \nl A trusted third party chooses a prime $p$, and an element $\gamma \in \gf{p}$.
+            \DontPrintSemicolon\;
+
+        \nl $A$ (resp. $B$), chooses, its private key $a$ (resp. $b$),
+            and computes its public key $\alpha = \gamma^{a} \pmod{p}$ (resp. $\beta = \gamma^{b} \pmod{p}$),
+            making it available on the channel.
+            \DontPrintSemicolon\;
+
+        \nl Once both public-keys are know,
+            $A$ and $B$ can compute a shared key $K_{AB} = \beta^{a} \pmod{p} = \alpha^{b} \pmod{p}$.
+            \DontPrintSemicolon\;
+
+        \tcc{What can an attacker $E$ do?}
+        \nl Since $E$ can't access to $a$ or $b$,
+            the only available option left is to try computing either $a$ or $b$ by solving the discrete logarithm.
+    \end{procedure}
+\end{document}

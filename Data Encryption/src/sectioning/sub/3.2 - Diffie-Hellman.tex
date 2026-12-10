@@ -1,0 +1,17 @@
+\documentclass{subfiles}
+\begin{document}
+    First off all public-key exchange protocols, 
+        the Diffie-Hellman one was was born in 1976 thanks to a collaboration between 
+        Whitfield Diffie and Martin Hellman.
+        The protocol, whose steps are summarized in \autoref{proc:Diffie-Hellman-KeyExchange},
+        allows to enstablish a secure communication in untrusted channel.
+        
+        \subfile{../TikZ/Procedure - Diffie-Hellman exchange}
+
+    Similarly to the RSA algorithm, 
+        the strength of the Diffie-Hellman protocol relaies on the hardness of a mathematical problem,
+        namely, the discrete logarithm. 
+        The problem is the following: given $a \pmod{p}$, find $b$ such that $a \equiv p^{b} \pmod{p}$
+        or in symbols, find $\log_{p}(a)$, where the logarithm is taken over discrete values.
+
+\end{document}

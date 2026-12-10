@@ -13,6 +13,19 @@
         defines their public key, which is used in turns to crypt the message.
         More details will be given later.
 
-    \subsection{RSA algorithm}
+    \begin{remark}
+        In analazying the complexity of any algorithm,
+            we take in consideration the number of bits needed to represent an integer $n$.
+            That is, we use $\OO(\ln n)$ to mean that the algorithm takes logarithmic time with respect 
+            to the number of bits need to represent $n$.
+    \end{remark}
+
+    \subsection{The RSA algorithm}
     \subfile{../sub/3.1 - RSA}
+
+    \subsection{The Diffie-Hellman key exchange protocol}
+    \subfile{../sub/3.2 - Diffie-Hellman}
+
+    \subsection{The ElGamal algorithm}
+    \subfile{../sub/3.3 - ElGamal}
 \end{document}

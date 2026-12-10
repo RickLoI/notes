@@ -1,0 +1,13 @@
+\documentclass{subfiles}
+\begin{document}
+    As the reader might have understood,
+        the Diffie-Hellman algorithm alone won't suffice for a cryptographic technique.
+        This exact observation led Taher ElGamal, from which the algorithm takes the name,
+        to develop a new algorithm which, in addition to the Diffie-Hellman protocol,
+        usese a variant of the so called \emph{Verman} algorithm to encrypt the message.
+        \subfile{../TikZ/Procedure - ElGamal}
+
+    In \autoref{proc:ElGamal} we summarize the algorithm.
+    Computationally speaking, the algorithm runs in $\OO(\ln^{3} p)$ for $A$ and $B$,
+    while taking $\OO(p \log^{3} p)$ to $E$.
+\end{document}

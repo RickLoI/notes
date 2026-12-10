@@ -1,0 +1,20 @@
+\documentclass{subfiles}
+\begin{document}
+    \begin{procedure}
+        \caption{ElGamal()}\label{proc:ElGamal}
+        \nl Use \autoref{proc:Diffie-Hellman-KeyExchange} to enstablish a secure connection,
+            thus computing $\alpha, \beta$ and $K_{AB}$.
+            \DontPrintSemicolon\;
+
+        \nl The sender, which we assume is $B$, encrypts the message $m$ as the quantity $c = K_{AB} * m \pmod{p}$,
+            which then sends to $A$.
+            \DontPrintSemicolon\;
+
+        \nl Upon receiving $c, A$ computes $K_{AB}^{-1}$, which exists since we are in a field.
+            Once $K_{AB}^{-1}$ is computed, $A$ retrives $m$ by computing $K_{AB}^{1} * c \pmod{p}$.
+
+        \tcc{What about an attacker $E$?}
+        \nl From the Diffie-Hellman key exchange protocol, $E$ can't access to $K_{AB}$, 
+            and therefore it can only bruteforce it.
+    \end{procedure}
+\end{document}
