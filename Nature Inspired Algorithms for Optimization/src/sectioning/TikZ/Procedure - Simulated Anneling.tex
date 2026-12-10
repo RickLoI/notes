@@ -1,0 +1,30 @@
+\documentclass{subfiles}
+\begin{document}
+\SetKw{KwTo}{to}
+    \begin{procedure}
+        \caption{Simulated-Anneling()}\label{Proc:Simulated Anneling}
+        \tcc{Let $x_{0}, E_{0}$ and $T_{0}$ be respectively,
+            the initial solution, the initial energy and initial temperature.}
+
+        \nl Let $x_{\text{current}} \leftarrow x_{0}$ \DontPrintSemicolon\;
+        \nl Let $T_{\text{current}} \leftarrow T_{0}$\DontPrintSemicolon\;
+        \nl \While{$T_{\text{current}} \ge T_{\text{min}}$}{
+            \For{iter $ \leftarrow 0$ \KwTo maxIterations}{
+                Generate a random soultion $x_{\text{candidate}}$ by some modification of $x_{\text{current}}$ \DontPrintSemicolon\;
+                Compute $\dd E$ \DontPrintSemicolon\;
+
+                \uIf{$\dd E < 0$}{
+                    Replace $x_{\text{current}}$ with $x_{\text{candidate}}$.
+                }
+                \Else{
+                    Generate a random $0 < e < 1$\DontPrintSemicolon\;
+                    \If{$e \le \exp(\frac{\dd E}{T_{\text{current}}})$}{
+                        Replace $x_{\text{current}}$ with $x_{\text{candidate}}$.
+                    }
+                }
+            }
+            Update the temperature: $T_{\text{current}} \leftarrow = \alpha * T_{\text{current}}$.
+        }
+        \Return{$x_{\text{current}}$}
+    \end{procedure}
+\end{document}

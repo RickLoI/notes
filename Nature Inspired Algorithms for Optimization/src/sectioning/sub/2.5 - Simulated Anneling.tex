@@ -1,0 +1,26 @@
+\documentclass{subfiles}
+\begin{document}
+    The algorithm follows the physical process of anneling of materials, 
+        that is, the process in which a material at a high temperature is cooled down to a relatively low one.
+        In the physical process, depending on how the material is cooled down,
+        its structural properties changes drastically.
+        
+    The idea is the foolowing, let $i, j$ be two states of the anneling process;
+        that is $E_{i}$ is the energy stored in the material at time $i$,
+        and $E_{j}$ that at time $j$.
+        Two scenarios occur: either $\dd E = E_{j} - E_{i} < 0$,
+        in which case a phase transition has occured, or $\dd E \ge 0$,
+        in which case the transition can occur with a probability of $\exp(\tfrac{E_{j} - E_{i}}{KT})$,
+        where $K$ is the Boltzmann constant and $T$ is the temperature of the material.
+
+    The simulated anneling follows a similar idea,
+        by essentially assimilating states as solution, 
+        and energy as the objective function.
+        The whole algorithm is shown in \autoref{Proc:Simulated Anneling}.
+        \subfile{../TikZ/Procedure - Simulated Anneling}.
+
+        \begin{remark}
+            The quantity $\alpha$ in \autoref{Proc:Simulated Anneling}, 
+                is called \emph{cooling factor} and it ranges from $0$ to $1$.
+        \end{remark}
+\end{document}
