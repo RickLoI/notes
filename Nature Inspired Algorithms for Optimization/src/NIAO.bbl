@@ -1,0 +1,11 @@
+\begin{thebibliography}{1}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{WolpertM1997}
+Wolpert, D.H., Macready, W.G.: No free lunch theorems for optimization. {IEEE}
+  Trans. Evol. Comput.  \textbf{1}(1),  67--82 (1997).
+  \doi{10.1109/4235.585893}
+
+\end{thebibliography}

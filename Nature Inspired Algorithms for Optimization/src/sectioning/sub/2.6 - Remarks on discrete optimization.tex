@@ -1,0 +1,43 @@
+\documentclass{subfiles}
+\begin{document}
+    In \Cref{sec:problemInstance}, we have introduced the notion of instance of a problem,
+        which we recall is represented by a pair $(X, c)$,
+        with $X$ domain of the problem and $c$ the funtion to minimize/maximize.
+
+    The reader might have understood that, if $|X| < \infty$, i.e., $X$ is finite,
+        then, at least thoeretically, one could always find the global minimum.
+        But as usual, theory and practice not always agree, as we are about to show.
+
+    Let us consider an instance of the traveling salesman problem:
+        given a graph $G$, find, if it exists,
+        a cycle $C$ which passes through all the nodes of the graph exactly once.
+        Put in other terms, we need to find an Hamiltonian cycle within $G$.
+        The issue is that, in a complete graph, 
+        the numebr of possible Hamiltonian cycle is $(n - 1)!/2$, 
+        where $n$ is the number of nodes in the graph. 
+        It follows easily that relatively low values of $n$, make the computation unfeasible\footnotemark.
+
+    \footnotetext{
+        For $n = 53$,
+        we would need to test a number of cases that is far larger than the estimated number of particles 
+        in the whole universe.
+    }
+
+    Another issue concerns the neighborhood.
+        As we have seen, most of the algorithms we consider need to define a neighborhood of the current solution;
+        the question is, is this always possible?
+        As it turns out, it might happen that, unless some constrains are removed,
+        a neighborhood cannot be defined.
+        For instance, take the graph coloring problem of \Cref{fig:GraphColoring},
+        \subfile{../TikZ/Figure - Graph coloring example}
+        given the solution in \Cref{subfig:GraphColoringA},
+        using the one color change rule,
+        we have no way to get to the solution of \Cref{subfig:GraphColoringB}.
+
+    This to say that sometimes instead of optimizing the objective function, 
+        we should think outside the box, and try optimizing a different function.
+        For instance, in the case of graph coloring, 
+        we could consider as minimization problem that of having the least number of edges connected
+        to two nodes with the same color.
+
+\end{document}

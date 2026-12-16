@@ -3,8 +3,10 @@
 \institute{}
 
 \usepackage{etextools}
+\usepackage[light]{haligan}
 \usepackage[ruled]{algorithm2e}
 \usepackage{mathtools,amsfonts,amssymb}
+\usepackage{caption,subcaption,tikz}
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 \usepackage{subfiles}
@@ -13,3 +15,25 @@
 
 \newcommand\set[2][]{\left\lbrace #2 \ifnotempty{#1}{\middle #1}{} \right\rbrace}
 \SetAlgoProcName{Procedure}{Procedure}
+
+\usetikzlibrary{
+    arrows.meta,
+    shapes.misc,
+    graphs,
+    quotes
+}
+
+\AtBeginDocument{
+    \maketitle
+    \clearpage
+}
+
+\AtEndDocument{
+    \clearpage
+    \bibliographystyle{splncs04}
+    \bibliography{../extra/BibTeX/papers}
+}
+
+\captionsetup[subfigure]{
+    labelfont=bf
+}

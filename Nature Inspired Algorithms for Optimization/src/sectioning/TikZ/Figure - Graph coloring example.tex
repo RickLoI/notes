@@ -1,0 +1,50 @@
+\documentclass{subfiles}
+\begin{document}
+    \begin{figure}
+        \centering
+        \begin{subfigure}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[
+                    > ={Stealth},
+                    state/.style = {draw, circle, minimum size = 0.25pt}
+                ]
+                \graph{
+                    A [as={}, state, fill=hLilac!50] -> {
+                        B [as={}, state, fill=hLobelia!50] -> {
+                            D [as={}, state, fill=hLeaf!50]
+                        },
+                        C [as={}, state, fill=hLeaf!50] -> {
+                            F [as={}, state, fill=hLobelia!50] -> {
+                                G [as={}, state, fill=hLilac!50] -> D
+                            }
+                        }
+                   };
+                };
+            \end{tikzpicture}
+            \caption{Current best solution.}\label{subfig:GraphColoringA}
+        \end{subfigure}
+        \begin{subfigure}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[
+                    > ={Stealth},
+                    state/.style = {draw, circle, minimum size = 0.25pt}
+                ]
+                \graph{
+                    A [as={}, state, fill=hLilac!50] -> {
+                        B [as={}, state, fill=hLobelia!50] -> {
+                            D [as={}, state, fill=hLilac!50]
+                        },
+                        C [as={}, state, fill=hLobelia!50] -> {
+                            F [as={}, state, fill=hLilac!50] -> {
+                                G [as={}, state, fill=hLobelia!50] -> D
+                            }
+                        }
+                   };
+                };
+            \end{tikzpicture}
+            \caption{Best solution.}\label{subfig:GraphColoringB}
+        \end{subfigure}
+        \caption{Example of graph coloring optimization.}
+        \label{fig:GraphColoring}
+    \end{figure}
+\end{document}
