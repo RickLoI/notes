@@ -1,0 +1,15 @@
+\documentclass{subfiles}
+\begin{document}
+    Can we improve the ElGamal algorithm? As it turns out,
+        using elliptic curves the resulting algorithm is much more powerful. In details,
+        the protocol fixes an elliptic curve $\C$ over a field $\gf(p)$ and a proper point $\gamma \in \C$.
+        Similarly to the base algorithm, $A$ chooses a private key $a$, 
+        and computes the point $\alpha = a \gamma$, which will represent $A$'s public key.
+        $B$ does the same and computes $\beta = b \gamma$.
+        To encode the message $m$, 
+        represented by a point $M \in \C, B$ computes the shared key $K_{AB} = b \alpha$,
+        and cyphers $m$ as $c = K_{AB} + M$.
+        On the receiving side, $A$ can decode $c$ by first computing $-K_{AB}$,
+        which we recall is $K_{AB}$ with the ``Y'' coordinate changed in sign,
+        and computing $M = c - K_{AB}$.
+\end{document}
