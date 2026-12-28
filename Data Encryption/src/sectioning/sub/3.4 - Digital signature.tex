@@ -1,0 +1,22 @@
+\documentclass{subfiles}
+\begin{document}
+    Besides simple encryption,
+        both the RSA and ElGamal algorithm can be used to sign digital documents such as music,
+        text, etc. This is useful, for instance, when disputing the ownership of a piece of media,
+        a contract, or any similar case. 
+        In what follows, we explain how to use RSA and ElGamal for this goal;
+        in doing so, we will often refer to the notion of hashing\footnotemark,
+        in particular we will assume that the hash functions here consider are universal.
+        Finally, we denote by $\TTP$, an entity that is trusted among all parties which will store all signatures.
+    %
+    \footnotetext{
+        We assume the reader is familiar with hashing, 
+            as explaining it is far from the goals of these notes.
+    }
+
+    \subsubsection{RSA as digital signature tool}
+    \subfile{../subsub/3.4.1 - RSA as digital signature tool}
+    
+    \subsubsection{ElGamal as digital signature tool}
+    \subfile{../subsub/3.4.2 - ElGamal as digital signature tool}
+\end{document}

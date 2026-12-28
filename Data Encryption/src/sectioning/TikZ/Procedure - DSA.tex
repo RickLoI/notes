@@ -1,0 +1,26 @@
+\documentclass{subfiles}
+\begin{document}
+    \begin{procedure}
+        \caption{DSA()}\label{proc:DSA}
+        \tcc{Assume the $\TTP$ has fixed the cyclic group $\zset_{p}$ and the element $\gamma$.}
+        \nl $A$ chooses a secrete integer $a$, and computes its public-key $\alpha = \gamma^{a}$.
+            \DontPrintSemicolon\;
+
+        \nl To sign $m$, $A$ computes the hashing as $H(m) \in \zset_{p - 1}$,
+            selects an invertible element $k \in \zset_{p - 1}$, i.e.,
+            an element such that $\gcd{p - 1, k} = 1$, 
+            and computes the quatities $r = \gamma^{k} \pmod{p}$ and $s = k^{-1}(H(m) + ar) \pmod{p - 1}$.
+            The pair $(r, s)$ will represent the signature.
+            \DontPrintSemicolon\;
+
+        \tcc{
+            Although $r$ and $s$ are reduced modulo two different numbers,
+            we can still apply the algorithm by considering the following caveat:
+            if $r = p - 1$, in computing $s$, we treat $r$ as 0.
+        }
+
+        \nl To check that $A$ owns the message $m$, 
+            we need to verify that only $A$ could have produced the pair $(r, s)$.
+            To do so, we compute $v = \gamma^{H(m)} \alpha^{r} \pmod{p}$.
+    \end{procedure}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass{subfiles}
+\begin{document}
+    \begin{procedure}
+        \caption{RSA-signature()}\label{proc:RSA-signature}
+        \nl As in the plain RSA, $A$ chooses $p$ and $q$ primes and computes $n = pq$, 
+            and $\lambda = \gcd{p - 1, q - 1}$. 
+            Additionally, chooses $e$ such that the B{\'e}zout identity $1 = ed + \lambda\mu$ holds.
+            The pair $(n, e)$ will be $A$'s public key and $d$ will be $A$'s private key.
+            \DontPrintSemicolon\;
+
+        \nl To sign $m$, or more correctly its hash $h$,
+            $A$ computes $s = m^d \pmod{n}$. The signature $s$ is stored by the $\TTP$.
+            \DontPrintSemicolon\;
+
+            \tcc{Say we need to check if it is true that $A$ is the owner of the message $m$.}
+        \nl To check $A$'s ownership, we simply check whether $f = (s)^{e} = h \pmod{n}$.
+    \end{procedure}
+\end{document}

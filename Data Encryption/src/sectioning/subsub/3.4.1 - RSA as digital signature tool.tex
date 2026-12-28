@@ -1,0 +1,11 @@
+\documentclass{subfiles}
+\begin{document}
+    Let $H$ be a universal hash function, and let $m$ be the text we wish to sign.
+        Let $h = H(m)$ be the hashing of $m$. 
+        The signature procedees as described in \autoref{proc:RSA-signature}.
+        \subfile{../TikZ/Procedure - RSA signature}
+
+    Consider line 3 of \autoref{proc:RSA-signature}: if $s$ is the actual signature of $h$,
+    then $f = h \pmod{n}$ for the reasons explained in \Cref{sec:RSA}. If not, $f \ne h \pmod{n}$,
+    thus proving that $A$ is not the owner of the message.
+\end{document}

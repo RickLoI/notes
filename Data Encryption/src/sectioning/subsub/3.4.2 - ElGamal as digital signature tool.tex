@@ -1,0 +1,26 @@
+\documentclass{subfiles}
+\begin{document}
+    The algorithm, better know as DSA,
+        was originally proposed by the \gls{nist} as a standard for digital signature algorithms,
+        and it is based on a variant of the ElGamal algorithm.
+        
+    For simplicity in describing the algorithm, which we summarize in \autoref{proc:DSA},
+        let us assume that, upon request,
+        the $\TTP$, initiates the ElGamal protocol; that is, 
+        the $\TTP$ fixes a cyclic group $\zset_{p}$ and selects an element $\gamma \in \zset_{p}$.
+        Additionally, let $H$ be the universal hash function used in the algorithm, 
+        and let $m$ be the message to sign. Also, let $h = H(m)$ be an element in $\zset_{p - 1}$.
+
+    \begin{remark}
+        In this case we ask that $h \in \zset_{p - 1}$ because it will be used as exponent.
+    \end{remark}
+
+    \subfile{../TikZ/Procedure - DSA}
+
+    Consider line 3 of \autoref{proc:DSA}: if $v = r^{s}$, then $A$ is the owner of the message.
+        In fact, since $\alpha = \gamma^{a}$, we have that 
+        $$
+            v = \gamma^{H(m)} \gamma^{ar} = \gamma^{H(m) + ar} = \gamma^{sk} = r^{s}.
+        $$
+        Although not specified, all computation are taken modulo $p$.
+\end{document}
