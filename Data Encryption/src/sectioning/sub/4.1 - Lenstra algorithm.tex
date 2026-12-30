@@ -1,0 +1,23 @@
+\documentclass{subfiles}
+\begin{document}
+    Also known as \gls{ecm}, or even as \gls{eca}, 
+        Lenstra algorithm is a factorization algorithm which,
+        by means of elliptic curves, allows to determine whether a numeber $n$ is prime or not.
+
+    The algorithm, whose pseudo-code is presented in \autoref{proc:Lenstra-algorithm},
+        works as follow: after we choose an elliptic curve $\C$ satisfying Weierstrass equality,
+        fix a point $P \in \C$ and a bound $B$, we proceed by computing all $B$ multiples of $P$;
+        since we are working in $\zset / \zset_{n}$ (which might not be a field),
+        it may happen that in computing some point we get stuck,
+        since by the equations in \Cref{sec:elliptic-curves}, 
+        we need to find the inverse of the denominator, which may not exist.
+        \subfile{../TikZ/Procedure - Lenstra algorithm}
+    
+    In that case, if $v$ is the denominator, 
+        we can simply compute $\gcd(n, v)$ to find a non-trivial divisor of $n$.
+        On the other hand, if this does not happen,
+        we could decide to either change the curve, or the starting point, the bound $B$ or all three.
+
+    If after several tries no divisor has been found, we say that $n$ is likely prime,
+        and we say that it is a \emph{pseudo-prime}.
+\end{document}

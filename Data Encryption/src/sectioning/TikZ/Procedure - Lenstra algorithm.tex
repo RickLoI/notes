@@ -1,0 +1,19 @@
+\documentclass{subfiles}
+\begin{document}
+    \SetKw{KwTo}{to}
+    \begin{procedure}
+        \caption{ECM()}\label{proc:Lenstra-algorithm}
+        \nl Fix an elliptic curve $\C$ satisfying the Weierstrass equation and a point $P \in C$,
+            and select a positive bound $B$.
+            \DontPrintSemicolon\;
+
+        \nl \For{$i = 2$ \KwTo $B$}{
+            Try computing $i * P$: if you can't (i.e. a denominator $v$ cannot be inverted)
+                compute $\gcd(n, v)$ to get a non-trivial divisor of $n$
+
+        }
+
+        \nl If all multiples of $P$ have been computed, either select a new point,
+            change the curve, or do both.
+    \end{procedure}
+\end{document}

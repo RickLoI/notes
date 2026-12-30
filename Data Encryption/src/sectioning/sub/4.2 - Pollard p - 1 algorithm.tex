@@ -1,0 +1,21 @@
+\documentclass{subfiles}
+\begin{document}
+    Let $n$ be the integer to factorize, 
+        and suppose we want to check whether $p$ is one of its prime factors.
+        Is there an algorithm to check this efficiently?
+        As it turns out Pollard's $p - 1$ algorithm does exactly so.
+        The idea is the following.
+        Suppose $p - 1$ is $B$-smooth, i.e., its prime factor are all less then or equal to $B$.
+        Then, it holds that 
+        $$
+            p - 1| Q = \prod_{q \le B} q^{\floor{\frac{\ln n}{\ln q}}},
+        $$
+        and by \Cref{thm:FermatLittle}, for any $a$ such that $\gcd(a, p) = 1$,
+        we have that $a^{Q} \equiv 1 \pmod{p}$. Finally, if $d = \gcd(a^{Q} - 1, n)$,
+        $p | d$.
+
+    It could happen that $d = n$, in which case the algorithm fails; 
+        however, this is unlikely if $n$ is the product of at least two distinct large prime numbers.
+
+
+\end{document}
